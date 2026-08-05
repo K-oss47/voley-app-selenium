@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jugadores - Voley App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app-page">
+  <header class="topbar">
+    <h1>🏐 Equipo de Voleibol</h1>
+    <div class="topbar-actions">
+      <span>Sesión: <%= usuario %></span>
+      <form method="POST" action="/logout" style="display:inline; margin:0;">
+        <button type="submit" id="logout-btn" class="btn-outline">Cerrar sesión</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <a href="/players/new" id="new-player-link" class="btn">+ Nuevo jugador</a>
+
+    <div class="card">
+      <table id="players-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>País</th>
+            <th>Estatura (cm)</th>
+            <th>Posición</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% players.forEach(p => { %>
+            <%
+              let badgeClass = "badge-default";
+              if (p.posicion === "Colocador") badgeClass = "badge-colocador";
+              else if (p.posicion === "Opuesto") badgeClass = "badge-opuesto";
+              else if (p.posicion === "Central") badgeClass = "badge-central";
+              else if (p.posicion === "Receptor") badgeClass = "badge-receptor";
+              else if (p.posicion === "Líbero") badgeClass = "badge-libero";
+            %>
+            <tr data-testid="player-row" data-id="<%= p.id %>">
+              <td class="col-nombre"><%= p.nombre %></td>
+              <td class="col-edad"><%= p.edad %></td>
+              <td class="col-pais"><%= p.pais %></td>
+              <td class="col-estatura"><%= p.estatura %></td>
+              <td class="col-posicion"><span class="badge <%= badgeClass %>"><%= p.posicion %></span></td>
+              <td class="col-acciones">
+                <a href="/players/<%= p.id %>/edit" class="btn-sm btn-edit" data-testid="edit-<%= p.id %>">Editar</a>
+                <form method="POST" action="/players/<%= p.id %>/delete" style="display:inline">
+                  <button type="submit" class="btn-sm btn-delete" data-testid="delete-<%= p.id %>">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <% if (players.length === 0) { %>
+        <p id="empty-state">No hay jugadores registrados.</p>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

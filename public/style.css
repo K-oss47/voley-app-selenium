@@ -1,0 +1,368 @@
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: linear-gradient(160deg, #0a0f23 0%, #101a35 45%, #1a2b4c 100%);
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 28px 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+h1 {
+  color: #fff;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.header-row span {
+  color: #cfd6e6;
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 400px;
+}
+
+label {
+  font-weight: 600;
+  margin-top: 8px;
+  color: #eaeaea;
+  font-size: 13px;
+}
+
+input, select {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+select option {
+  background: #101a35;
+  color: #fff;
+}
+
+button, .btn {
+  padding: 10px 16px;
+  background: #ff7a00;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+#cancel-link {
+  color: #cfd6e6;
+  align-self: flex-start;
+  margin-top: 4px;
+  text-decoration: underline;
+}
+
+.error {
+  color: #fff;
+  background: rgba(176, 0, 32, 0.75);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #eaeaea;
+}
+
+th {
+  color: #fff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.edit-link {
+  color: #7ea6ff;
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.edit-link:hover {
+  text-decoration: underline;
+}
+
+.delete-btn {
+  background: #b00020;
+  padding: 6px 12px;
+  margin-top: 0;
+  font-size: 13px;
+}
+
+#empty-state {
+  color: #cfd6e6;
+}
+
+/* ---------- LOGIN (glassmorphism sobre foto de voleibol) ---------- */
+
+.login-page {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    linear-gradient(rgba(10, 15, 35, 0.45), rgba(10, 15, 35, 0.55)),
+    url("https://live.staticflickr.com/65535/55359867207_d545be2dc9_b.jpg");
+  background-size: cover;
+  background-position: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.login-card {
+  width: 340px;
+  padding: 36px 32px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.login-card h1 {
+  color: #fff;
+  font-size: 24px;
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+.login-card label {
+  color: #eaeaea;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 14px;
+  display: block;
+}
+
+.login-card .input-icon {
+  position: relative;
+  margin-top: 6px;
+}
+
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 36px 10px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.login-card input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.login-card .icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+  color: #fff;
+}
+
+.login-card .icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 11px;
+  background: #ff7a00;
+  border: none;
+  border-radius: 24px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-card .error {
+  background: rgba(176, 0, 32, 0.75);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* ---------- APP SHELL (topbar + contenido, pantallas de jugadores) ---------- */
+
+body.app-page {
+  padding: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-actions span {
+  color: #cfd6e6;
+  font-size: 14px;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 0;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.page-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 32px 60px;
+}
+
+.page-content > .btn {
+  margin-bottom: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 8px 24px 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+#players-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+#players-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.col-acciones {
+  white-space: nowrap;
+}
+
+.btn-sm {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  margin: 0 4px 0 0;
+}
+
+.btn-edit {
+  background: rgba(126, 166, 255, 0.18);
+  color: #7ea6ff;
+  border: 1px solid rgba(126, 166, 255, 0.4);
+}
+
+.btn-edit:hover {
+  background: rgba(126, 166, 255, 0.3);
+}
+
+.btn-delete {
+  background: rgba(176, 0, 32, 0.2);
+  color: #ff8a9b;
+  border: 1px solid rgba(176, 0, 32, 0.5);
+}
+
+.btn-delete:hover {
+  background: rgba(176, 0, 32, 0.35);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-colocador { background: rgba(255, 122, 0, 0.2); color: #ffb066; }
+.badge-opuesto   { background: rgba(126, 166, 255, 0.2); color: #7ea6ff; }
+.badge-central   { background: rgba(0, 200, 150, 0.2); color: #4de3bd; }
+.badge-receptor  { background: rgba(255, 210, 0, 0.2); color: #ffe066; }
+.badge-libero    { background: rgba(200, 130, 255, 0.2); color: #d19bff; }
+.badge-default   { background: rgba(255, 255, 255, 0.15); color: #fff; }

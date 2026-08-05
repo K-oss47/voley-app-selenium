@@ -1,0 +1,21 @@
+{
+  "name": "voley-app",
+  "version": "1.0.0",
+  "description": "CRUD de jugadores de voleibol con login - base para automatizacion Selenium",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  },
+  "devDependencies": {
+    "chromedriver": "^150.0.4",
+    "jest": "^29.7.0",
+    "jest-html-reporters": "^3.1.7",
+    "selenium-webdriver": "^4.23.0"
+  }
+}

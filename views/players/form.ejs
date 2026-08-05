@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %> - Voley App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1><%= title %></h1>
+
+    <% if (errors && errors.length > 0) { %>
+      <ul id="form-errors" class="error">
+        <% errors.forEach(e => { %>
+          <li><%= e %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <form method="POST" action="<%= action %>" id="player-form">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" value="<%= player.nombre || '' %>">
+
+      <label for="edad">Edad</label>
+      <input type="text" id="edad" name="edad" value="<%= player.edad || '' %>">
+
+      <label for="pais">País</label>
+      <input type="text" id="pais" name="pais" value="<%= player.pais || '' %>">
+
+      <label for="estatura">Estatura (cm)</label>
+      <input type="text" id="estatura" name="estatura" value="<%= player.estatura || '' %>">
+
+      <label for="posicion">Posición</label>
+      <select id="posicion" name="posicion">
+        <option value="">-- Selecciona --</option>
+        <% posiciones.forEach(pos => { %>
+          <option value="<%= pos %>" <%= player.posicion === pos ? 'selected' : '' %>><%= pos %></option>
+        <% }) %>
+      </select>
+
+      <button type="submit" id="save-player">Guardar</button>
+      <a href="/players" id="cancel-link">Cancelar</a>
+    </form>
+  </div>
+</body>
+</html>
