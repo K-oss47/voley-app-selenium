@@ -2,6 +2,7 @@
 const { buildDriver } = require("./utils/driver");
 const { takeScreenshot } = require("./utils/screenshot");
 const { login } = require("./utils/auth");
+const { pace } = require("./utils/pace");
 const { fillPlayerForm } = require("./utils/players");
 
 const BASE_URL = "http://localhost:3000";
@@ -34,6 +35,7 @@ describe("HU-02: Crear jugador", () => {
       until.elementLocated(By.xpath("//td[contains(text(),'Juan Pérez')]")),
       5000
     );
+    await pace(driver);
     await takeScreenshot(driver, "02-crear-feliz");
 
     const nombres = await driver.findElements(By.css(".col-nombre"));
@@ -54,6 +56,7 @@ describe("HU-02: Crear jugador", () => {
 
     const errorEl = await driver.wait(until.elementLocated(By.id("form-errors")), 5000);
     const errorText = await errorEl.getText();
+    await pace(driver);
     await takeScreenshot(driver, "02-crear-negativo");
 
     expect(errorText).toContain("número");
@@ -72,6 +75,7 @@ describe("HU-02: Crear jugador", () => {
 
     const errorEl = await driver.wait(until.elementLocated(By.id("form-errors")), 5000);
     const errorText = await errorEl.getText();
+    await pace(driver);
     await takeScreenshot(driver, "02-crear-limite");
 
     expect(errorText).toContain("entre 16 y 45");

@@ -2,6 +2,7 @@
 const { buildDriver } = require("./utils/driver");
 const { takeScreenshot } = require("./utils/screenshot");
 const { login } = require("./utils/auth");
+const { pace } = require("./utils/pace");
 const { fillPlayerForm } = require("./utils/players");
 
 const BASE_URL = "http://localhost:3000";
@@ -40,6 +41,7 @@ describe("HU-05: Eliminar jugador", () => {
     );
     await fila.findElement(By.css(".btn-delete")).click();
     await driver.wait(until.urlContains("/players"), 5000);
+    await pace(driver);
     await takeScreenshot(driver, "05-eliminar-feliz");
 
     const filas = await driver.findElements(
@@ -58,6 +60,7 @@ describe("HU-05: Eliminar jugador", () => {
 
     await driver.get(`${BASE_URL}/players`);
     const heading = await driver.wait(until.elementLocated(By.css("h1")), 5000);
+    await pace(driver);
     await takeScreenshot(driver, "05-eliminar-negativo");
     expect(await heading.getText()).toContain("Equipo de Voleibol");
   });
@@ -73,6 +76,7 @@ describe("HU-05: Eliminar jugador", () => {
     );
     await fila.findElement(By.css(".btn-delete")).click();
     await driver.wait(until.urlContains("/players"), 5000);
+    await pace(driver);
     await takeScreenshot(driver, "05-eliminar-limite");
 
     const filasDespues = await driver.findElements(By.css('[data-testid="player-row"]'));

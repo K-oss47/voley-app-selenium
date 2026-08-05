@@ -2,6 +2,7 @@
 const { buildDriver } = require("./utils/driver");
 const { takeScreenshot } = require("./utils/screenshot");
 const { login } = require("./utils/auth");
+const { pace } = require("./utils/pace");
 const { fillPlayerForm } = require("./utils/players");
 
 const BASE_URL = "http://localhost:3000";
@@ -22,6 +23,7 @@ describe("HU-03: Ver listado de jugadores", () => {
     await driver.get(`${BASE_URL}/players`);
 
     const table = await driver.wait(until.elementLocated(By.id("players-table")), 5000);
+    await pace(driver);
     await takeScreenshot(driver, "03-listar-feliz");
 
     expect(await table.isDisplayed()).toBe(true);
@@ -32,6 +34,7 @@ describe("HU-03: Ver listado de jugadores", () => {
   test("Prueba negativa: usuario sin sesión es redirigido al login al intentar ver la lista", async () => {
     await driver.get(`${BASE_URL}/players`);
     await driver.wait(until.urlContains("/login"), 5000);
+    await pace(driver);
     await takeScreenshot(driver, "03-listar-negativo");
 
     const url = await driver.getCurrentUrl();
@@ -54,13 +57,17 @@ describe("HU-03: Ver listado de jugadores", () => {
       });
     }
 
-    for (let i = 0; i < jugadoresOriginales.length; i++) {
-      const deleteBtn = await driver.findElement(By.css(".btn-delete"));
-      await deleteBtn.click();
+    // Eliminamos todos los jugadores existentes, sin asumir una cantidad fija
+    // (otras pruebas de la suite pueden haber dejado jugadores adicionales).
+    let deleteButtons = await driver.findElements(By.css(".btn-delete"));
+    while (deleteButtons.length > 0) {
+      await deleteButtons[0].click();
       await driver.wait(until.urlContains("/players"), 5000);
+      deleteButtons = await driver.findElements(By.css(".btn-delete"));
     }
 
     const empty = await driver.wait(until.elementLocated(By.id("empty-state")), 5000);
+    await pace(driver);
     await takeScreenshot(driver, "03-listar-limite");
     expect(await empty.getText()).toContain("No hay jugadores");
 

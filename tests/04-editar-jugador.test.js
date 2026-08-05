@@ -3,6 +3,7 @@ const { buildDriver } = require("./utils/driver");
 const { takeScreenshot } = require("./utils/screenshot");
 const { login } = require("./utils/auth");
 const { fillPlayerForm } = require("./utils/players");
+const { pace } = require("./utils/pace");
 
 const BASE_URL = "http://localhost:3000";
 
@@ -45,6 +46,7 @@ describe("HU-04: Editar jugador", () => {
     const nombreInput = await driver.findElement(By.id("nombre"));
     await nombreInput.clear();
     await nombreInput.sendKeys("Editar Actualizado");
+    await pace(driver);
     await driver.findElement(By.id("save-player")).click();
 
     await driver.wait(until.urlContains("/players"), 5000);
@@ -52,6 +54,7 @@ describe("HU-04: Editar jugador", () => {
       until.elementLocated(By.xpath("//td[contains(text(),'Editar Actualizado')]")),
       5000
     );
+    await pace(driver);
     await takeScreenshot(driver, "04-editar-feliz");
 
     const nombres = await driver.findElements(By.css(".col-nombre"));
@@ -67,10 +70,12 @@ describe("HU-04: Editar jugador", () => {
     const estaturaInput = await driver.findElement(By.id("estatura"));
     await estaturaInput.clear();
     await estaturaInput.sendKeys("xyz");
+    await pace(driver);
     await driver.findElement(By.id("save-player")).click();
 
     const errorEl = await driver.wait(until.elementLocated(By.id("form-errors")), 5000);
     const errorText = await errorEl.getText();
+    await pace(driver);
     await takeScreenshot(driver, "04-editar-negativo");
 
     expect(errorText).toContain("número");
@@ -84,10 +89,12 @@ describe("HU-04: Editar jugador", () => {
     const estaturaInput = await driver.findElement(By.id("estatura"));
     await estaturaInput.clear();
     await estaturaInput.sendKeys("231");
+    await pace(driver);
     await driver.findElement(By.id("save-player")).click();
 
     const errorEl = await driver.wait(until.elementLocated(By.id("form-errors")), 5000);
     const errorText = await errorEl.getText();
+    await pace(driver);
     await takeScreenshot(driver, "04-editar-limite");
 
     expect(errorText).toContain("230");
